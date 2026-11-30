@@ -1,16 +1,19 @@
-
-# AI Resume Analyzer – Railway Deployment
+# AI Resume Analyzer – Deployment Guide
 
 ## 1. Project Overview
 
-AI Resume Analyzer is a Frappe v15 application that analyzes uploaded PDF resumes and generates AI-powered candidate summaries.
+AI Resume Analyzer is a Frappe v15 application integrated with Frappe HRMS. It extracts text from uploaded PDF resumes and generates AI-powered candidate summaries.
 
 ## 2. Technology Stack
 
 - Frappe Framework v15
+- Frappe HRMS
 - Python
+- JavaScript
 - MariaDB
 - Redis
+- PyPDF
+- Requests
 - Groq API
 - OpenRouter API
 - Docker
@@ -18,44 +21,73 @@ AI Resume Analyzer is a Frappe v15 application that analyzes uploaded PDF resume
 
 ## 3. Application Location
 
-The custom Frappe application is located at:
+Custom Frappe app:
 
 `w2d3-ai-resume-analysis/frappe_app/`
 
 App name: `resume_analyzer`
 
-## 4. Deployment Platform
+## 4. Required Services
 
-The application is intended to be deployed on Railway using Docker.
+The Frappe deployment requires:
 
-## 5. Required Services
-
-- Frappe application service
+- Frappe web application
 - MariaDB database
-- Redis cache and queue services
+- Redis cache and queue
 - Background worker
 - Scheduler
 - Socket.IO service
 
-## 6. Environment Configuration
+## 5. Environment and API Configuration
 
-The deployment requires database credentials, Redis connection URLs, Frappe site configuration, administrator credentials, and AI provider API keys.
+Configure database connection details, Redis URLs, Frappe site settings, and administrator credentials in the deployment environment.
 
-Never commit passwords or API keys to GitHub.
+Configure AI provider keys in Frappe site configuration:
 
-## 7. Deployment Status
+- `groq_api_key`
+- `openrouter_api_key`
+- `groq_model` (optional)
+- `openrouter_model` (optional)
 
-Deployment configuration and testing are in progress.
+Never commit passwords, API keys, or private credentials to GitHub.
+
+## 6. Application Installation
+
+From an existing Frappe Bench directory:
+
+    bench get-app /path/to/frappe_app
+    bench --site your-site.local install-app resume_analyzer
+    bench build --app resume_analyzer
+    bench clear-cache
+
+Frappe HRMS must also be installed.
+
+## 7. Railway Deployment
+
+The application has been configured and tested in a Railway environment.
+
+Current deployment status: Troubleshooting.
+
+The Railway application URL is returning HTTP 502 and is not currently verified as operational.
 
 ## 8. Application Testing
 
-1. Open the deployed Frappe site.
+1. Open the Frappe site.
 2. Open the Job Applicant form.
 3. Upload a PDF resume.
-4. Generate the AI resume summary.
-5. Verify that the generated summary is saved.
+4. Click Generate AI Resume Summary.
+5. Verify that the summary is generated and saved.
+6. Refresh the record and verify summary persistence.
 
-## 9. Developer
+See `w2d3-ai-resume-analysis/docs/testing.md` for documented test results.
+
+## 9. Security
+
+- Keep API keys and database credentials private.
+- Store secrets in environment variables or Frappe site configuration.
+- Do not commit secrets to GitHub.
+
+## 10. Developer
 
 Prachi Ruikar
 

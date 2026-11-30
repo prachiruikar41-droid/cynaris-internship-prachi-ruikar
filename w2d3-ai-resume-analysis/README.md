@@ -1,77 +1,99 @@
-# AI Resume Analysis
+# AI Resume Analyzer
 
-## Project Overview
-
-AI-powered resume analysis integrated with the Frappe HR Job Applicant module. The application extracts text from uploaded PDF resumes and generates AI-based candidate summaries.
+An AI-powered resume analysis application integrated with Frappe HRMS Job Applicant module.
 
 ## Features
-
-- Generate AI-based resume summaries from uploaded PDF resumes.
-- Groq API as the primary AI provider.
-- OpenRouter API as a fallback provider.
-- Automatically switch to OpenRouter if Groq fails.
+- Extract text from uploaded PDF resumes using PyPDF.
+- Generate AI-powered resume summaries.
+- Groq as the primary AI provider.
+- OpenRouter as automatic fallback if Groq fails.
 - Save generated summaries in the Job Applicant record.
-- Display generated summaries on the Job Applicant form.
-- Validate resume file format.
-- Handle missing resumes and API failures with user-friendly error messages.
-- Log backend errors for debugging.
+- Display summaries in the Job Applicant form.
+- Validate PDF attachments.
+- Handle API errors and log failures.
 
 ## Technology Stack
-
 - Python
 - JavaScript
-- Frappe Framework
+- Frappe Framework v15
 - Frappe HRMS
 - PyPDF
+- Requests
 - Groq API
 - OpenRouter API
+- Railway
 
 ## Project Structure
-
 ```text
 w2d3-ai-resume-analysis/
-│
 ├── backend/
 │   └── resume_analyzer.py
-│
 ├── frontend/
 │   └── job_applicant.js
-│
 ├── docs/
-│
-├── .gitignore
+│   ├── cia-logs/
+│   │   └── interaction-log.md
+│   └── testing.md
+├── frappe_app/
+│   ├── README.md
+│   ├── requirements.txt
+│   └── resume_analyzer/
+│       ├── ai_resume_analyzer/api.py
+│       ├── hooks.py
+│       └── public/js/job_applicant.js
 └── README.md
 ```
 
-## Implementation Details
+## How It Works
+1. Open a saved Job Applicant record.
+2. Upload a PDF resume.
+3. Click Generate AI Resume Summary.
+4. The backend extracts resume text.
+5. Groq generates the summary.
+6. OpenRouter is used if Groq fails.
+7. The summary is saved in the Job Applicant record.
 
-### Backend
-- Extracts text from PDF resumes using PyPDF.
-- Sends resume content to Groq for AI analysis.
-- Uses OpenRouter as a fallback provider.
-- Saves the generated summary to the Job Applicant record.
+## API Configuration
+Configure these keys in Frappe site configuration:
+- groq_api_key
+- openrouter_api_key
+- groq_model (optional)
+- openrouter_model (optional)
 
-### Frontend
-- Adds a "Generate AI Resume Summary" button to the Job Applicant form.
-- Calls the backend method using `frappe.call`.
-- Displays the generated summary and provider information.
+Default models:
+- Groq: llama-3.3-70b-versatile
+- OpenRouter: openai/gpt-oss-20b:free
 
-## Security
+Never commit API keys or passwords to GitHub.
 
-- API keys are stored securely in Frappe site configuration.
-- API keys and credentials must never be committed to GitHub.
-- `.env` files and sensitive configuration files must be excluded from version control.
+## Installation
+From an existing Frappe Bench directory:
 
-## Testing Completed
+```bash
+bench get-app /path/to/frappe_app
+bench --site your-site.local install-app resume_analyzer
+bench build --app resume_analyzer
+bench clear-cache
+```
 
-- Successful resume PDF analysis using Groq.
-- Successful fallback testing using OpenRouter.
-- Missing resume validation.
-- Invalid file format validation.
-- Generated summary persistence after page refresh.
+Frappe HRMS must be installed before using the Job Applicant integration.
 
-## Project Status
+## Testing
+See [docs/testing.md](docs/testing.md) for test cases.
 
-Core implementation, Frappe integration, and primary testing completed.
+Documented tests:
+- Groq summary generation: PASS
+- OpenRouter fallback: PASS
+- Missing resume validation: PASS
+- Invalid file format validation: PASS
+- Summary persistence after refresh: PASS
 
-Documentation, GitHub commits, and final project demonstration are in progress.
+## Deployment
+See the repository's [DEPLOYMENT.md](../../DEPLOYMENT.md).
+
+Railway deployment is currently under troubleshooting. The application URL is not yet verified as operational.
+
+## Developer
+Prachi Ruikar
+
+Cynaris Solutions – Full Stack Development Internship
