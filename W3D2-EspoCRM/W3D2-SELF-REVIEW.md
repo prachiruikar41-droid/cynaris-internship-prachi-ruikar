@@ -74,7 +74,7 @@
 
 \- \[x] Self-Review Checklist created
 
-\- \[ ] Git commits and push pending
+\- \[x] Git commits and push pending
 
 
 
