@@ -29,5 +29,6 @@
 
 ## Notes
 - Feature: Self-selected enhancement for the Sales by Month dashlet.
-- CIA interactions are pending and must be completed and logged honestly.
+- CIA Mentor Mode and Code Mode were attempted but unavailable at the time of review. Retry when the service is available.
 - Pull request to be created at the end of the week.
+
